@@ -1,7 +1,13 @@
 package net.aitoulahyan.inventoryservice;
 
+import net.aitoulahyan.inventoryservice.entities.Product;
+import net.aitoulahyan.inventoryservice.repository.ProductRepository;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+
+import java.util.UUID;
 
 @SpringBootApplication
 public class InventoryServiceApplication {
@@ -9,5 +15,34 @@ public class InventoryServiceApplication {
     public static void main(String[] args) {
         SpringApplication.run(InventoryServiceApplication.class, args);
     }
+
+    @Bean
+    CommandLineRunner commandLineRunner(ProductRepository productRepository){
+        return args ->{
+            productRepository.save(Product.builder()
+                            .id(UUID.randomUUID().toString())
+                    .name("Computer")
+                    .price(23000)
+                    .qauntity(12)
+                    .build()
+            );
+            productRepository.save(Product.builder()
+                    .id(UUID.randomUUID().toString())
+                    .name("Print")
+                    .price(12000)
+                    .qauntity(10)
+                    .build()
+            );
+            productRepository.save(Product.builder()
+                    .id(UUID.randomUUID().toString())
+                    .name("SmartPhone")
+                    .price(4000)
+                    .qauntity(6)
+                    .build()
+            );
+        };
+    }
+
+
 
 }

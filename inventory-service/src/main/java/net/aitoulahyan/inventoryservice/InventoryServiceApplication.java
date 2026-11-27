@@ -23,21 +23,21 @@ public class InventoryServiceApplication {
                             .id(UUID.randomUUID().toString())
                     .name("Computer")
                     .price(23000)
-                    .qauntity(12)
+                    .quantity(12)
                     .build()
             );
             productRepository.save(Product.builder()
                     .id(UUID.randomUUID().toString())
                     .name("Print")
                     .price(12000)
-                    .qauntity(10)
+                    .quantity(10)
                     .build()
             );
             productRepository.save(Product.builder()
                     .id(UUID.randomUUID().toString())
                     .name("SmartPhone")
                     .price(4000)
-                    .qauntity(6)
+                    .quantity(6)
                     .build()
             );
         };
